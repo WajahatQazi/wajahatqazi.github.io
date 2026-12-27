@@ -141,7 +141,8 @@ class Fall {
   }
 
   // Loads a picture and unpacks it away from the page's own thread, so nothing stutters.
-  unpack(src) { return fetch(src).then((r) => { if (!r.ok) throw Error(src); return r.blob(); }).then((b) => createImageBitmap(b)); }
+  // Low priority: the still pictures matter more on a slow connection.
+  unpack(src) { return fetch(src, { priority: 'low' }).then((r) => { if (!r.ok) throw Error(src); return r.blob(); }).then((b) => createImageBitmap(b)); }
 
   // Runs f once the page itself has finished loading.
   loaded(f) { if (document.readyState === 'complete') f(); else window.addEventListener('load', f, { once: true }); }
