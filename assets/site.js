@@ -62,11 +62,38 @@ class Fall {
     document.addEventListener('scroll', this.move, { passive: true });
     window.addEventListener('resize', this.move);
 
-    // Unpack each picture just before it scrolls into view, so scrolling stays smooth.
-    el.querySelectorAll('img[loading="lazy"]').forEach((n) => this.near(n, () => { n.loading = 'eager'; n.decode().catch(() => {}); }));
+    this.pictures();
 
     this.start(root.classList.contains('wait'));
   }
+
+  pictures() {
+    // The first two pictures fade in whole, instead of filling in from the top on a slow connection.
+    [...this.el.querySelectorAll('img')].slice(0, 2).forEach((n) => {
+      if (n.complete) return;
+      n.style.opacity = '0';
+      const show = () => { n.style.opacity = ''; n.animate([{ opacity: 0 }, { opacity: 1 }], 700); };
+      n.decode().then(show, show);
+    });
+    // Once the opening is in, fetch the rest one by one from top to bottom, so scrolling never outruns them.
+    this.loaded(() => {
+      const rest = [...this.el.querySelectorAll('img[loading="lazy"]')];
+      // Unpack each one just before it scrolls into view, so scrolling stays smooth.
+      rest.forEach((n) => this.near(n, () => { n.loading = 'eager'; n.decode().catch(() => {}); }));
+      const next = () => {
+        const n = rest.shift();
+        if (!n) return;
+        n.loading = 'eager';
+        if (n.complete) { next(); return; }
+        n.addEventListener('load', next, { once: true });
+        n.addEventListener('error', next, { once: true });
+      };
+      next();
+    });
+  }
+
+  // True once the still picture under a scene has arrived.
+  shown(img) { return img.complete && img.naturalWidth > 0; }
 
   // headline: false when the words have already been on screen, so they don't vanish and fall again
   start(headline) {
@@ -377,7 +404,7 @@ class Fall {
   }
 
   pole() {
-    const c = this.q('pole'), x = c.getContext('2d'), R = Math.random;
+    const c = this.q('pole'), img = this.pic(c), x = c.getContext('2d'), R = Math.random;
     const P = (X, Y, Z) => { let k = Math.cos(-0.1), s = Math.sin(-0.1); [Y, Z] = [k * Y - s * Z, s * Y + k * Z]; k = Math.cos(-0.52); s = Math.sin(-0.52); X = k * X - s * Z; return [650 + 165 * X, 360 - 165 * Y]; };
     const pins = [];
     for (let k = 0; k < 2; k++) for (let i = 0; i < 4; i++) { const w = k ? 0.95 : 1.25; pins.push(P((i - 1.5) * w * 0.62 + (i === 1 ? -0.06 : i === 2 ? 0.06 : 0), (k ? 0.55 : 1.35) + 0.4, 0.19)); }
@@ -386,6 +413,7 @@ class Fall {
     let next = 0.4, cy = 0;
     const limb = (pts, w, col) => { x.strokeStyle = col; x.lineWidth = w; x.lineCap = x.lineJoin = 'round'; x.beginPath(); pts.forEach((p, i) => (i ? x.lineTo(p[0], p[1]) : x.moveTo(p[0], p[1]))); x.stroke(); };
     this.act(c, 40, (t, d) => {
+      if (!this.shown(img)) return;
       x.clearRect(0, 0, 1300, 1000);
       // the climber follows the scroll, hand over hand
       const p = this.prog(c, 0.2, 0.6);
@@ -444,7 +472,7 @@ class Fall {
   }
 
   ward() {
-    const c = this.q('ward'), x = c.getContext('2d'), R = Math.random;
+    const c = this.q('ward'), img = this.pic(c), x = c.getContext('2d'), R = Math.random;
     const P = (X, Y, Z) => { Y -= 2.05; let k = Math.cos(-0.4), s = Math.sin(-0.4); [X, Z] = [k * X - s * Z, s * X + k * Z]; k = Math.cos(0.36); s = Math.sin(0.36); return [600 + 116 * X, 425 - 116 * (k * Y - s * Z)]; };
     const rooms = [];
     for (let j = 0; j < 3; j++) for (let i = 0; i < 4; i++) {
@@ -455,6 +483,7 @@ class Fall {
     const pad = P(3.3, 3.1, 0);
     let next = 4;
     this.act(c, 24, (t, d) => {
+      if (!this.shown(img)) return;
       const p = this.prog(c, 0.12, 0.5);
       x.clearRect(0, 0, 1200, 850);
       if (t > next) { next = t + 1.5 + R() * 3; const r = rooms[Math.floor(R() * rooms.length)]; if (r.on) r.fx = R() < 0.5 ? 0.5 : 1.6; }
