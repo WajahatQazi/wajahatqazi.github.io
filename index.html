@@ -1,201 +1,236 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width">
-	<link rel="icon" type="image/x-icon" href="Images/logo.png">
-	<title>Wajahat Qazi</title>
-	<link rel="stylesheet" type="text/css" href="Pages/Life/styles.css">
-	<link href='https://fonts.googleapis.com/css?family=Finger Paint' rel='stylesheet'>
-	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wajahat Qazi, Unity developer</title>
+<meta name="description" content="Unity developer in Islamabad, working in multiplayer and VR. Fall through six worlds I've worked on, from deep space to the ground.">
+<meta name="theme-color" content="#03111A">
+<link rel="canonical" href="https://wajahatqazi.github.io/">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wajahatqazi.github.io/">
+<meta property="og:title" content="Wajahat Qazi, Unity developer">
+<meta property="og:description" content="Fall through six worlds I've worked on, from deep space to the ground.">
+<meta property="og:image" content="https://wajahatqazi.github.io/assets/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="I build worlds you can play, beside a giant ringed planet">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Familjen+Grotesk:wght@400..700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<script>
+  // Hold the headline back until it falls in. Shown anyway after 2.5 s if site.js never arrives.
+  (function (root) {
+    root.classList.add('wait');
+    setTimeout(function () { root.classList.remove('wait'); }, 2500);
+  })(document.documentElement);
+</script>
+<script src="assets/site.js" defer></script>
 </head>
 <body>
-	<style type="text/css"></style>
-<!-- <div>
-	<ul>
-	<div class="topnav-left">
- 	<li> <img src="Images/logo.png"> </li>
-  	</div>
-  	  <div class="topnav-right">
-  <li><a href="https://www.tecno-mobile.com/pak/store">Home</a></li>
-  <li><a href="https://www.tecno-mobile.com/pak/support">About</a></li>
-  <li><a href="https://spot.tecno.com/pk/index.php">Projects</a></li>
-  <li><a href="https://spot.tecno.com/pk/index.php">Contact</a></li>
-<a href="Images/Resume.pdf" download>
-  	<button class="downloadbtn"><i class="fa fa-download"></i></button></a>
+<div class="page">
 
+<main>
 
-</div>
-</ul>
-</div> -->
+<!-- ==================== SPACE ==================== -->
+<div class="space">
+  <picture><source media="(max-width: 760px)" srcset="assets/img/space-s.webp"><img class="cover sky" src="assets/img/space.webp" alt="" width="1760" height="2400"></picture>
+  <canvas class="cover" data-live="space" width="10" height="10" aria-hidden="true"></canvas>
 
-<div class="topnav2" id="myTopnav">
-	<img src="Images/logo.png"> 
-	<a href="Images/WajahatResume.pdf" download>
-  	<button class="downloadbtn"><i class="fa fa-download"></i></button></a>
-  	<a href="Pages/Life/life.html">Life</a>
-  	<a href="#projects">Projects</a>
-  	<a href="#aboutme">About</a>
-  	<a href="#home">Home</a>
+  <!-- Opening -->
+  <section class="hero">
+    <div class="planet" data-p="-0.12">
+      <picture><source media="(max-width: 760px)" srcset="assets/img/planet-s.webp"><img src="assets/img/planet.webp" alt="A giant ringed planet swirled in orange, cream and teal" width="2200" height="1264" fetchpriority="high"></picture>
+      <canvas class="cover" data-live="planet" data-src="assets/img/planet-surface.webp" width="2960" height="1700" aria-hidden="true"></canvas>
+    </div>
+    <div class="wrap">
+      <header class="top">
+        <strong>Wajahat Qazi</strong>
+        <nav aria-label="Main">
+          <a href="#worlds">Worlds</a>
+          <a href="#skills">Skills</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </header>
+      <div class="intro">
+        <h1><span class="w">I</span> <span class="w">build</span> <br><span class="w">worlds</span> <span class="w">you</span> <br><span class="w">can</span> <span class="w">play</span></h1>
+        <p class="late">Unity developer in Islamabad, working in multiplayer and VR. This page falls through six worlds I've worked on, from deep space to the ground.</p>
+        <div class="late actions">
+          <a class="btn pill" href="https://game.dev.hamieverse.com/">Play Hamieverse</a>
+          <a class="btn pill outline" href="#worlds">Start falling</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
-  	<a href="javascript:void(0);" class="icon" onclick="myFunction()">
-    <i class="fa fa-bars"></i>
-  	</a>
+  <!-- Hamieverse -->
+  <section class="hamieverse wrap split" id="worlds">
+    <div class="heroes art" data-p="0.06">
+      <picture><source media="(max-width: 760px)" srcset="assets/img/heroes-s.webp"><img src="assets/img/heroes.webp" alt="Hamieverse heroes in front of a giant hamster in a dark coat" width="1300" height="1323" loading="lazy"></picture>
+      <canvas data-live="shards" width="10" height="10" aria-hidden="true"></canvas>
+    </div>
+    <div class="words">
+      <h2>Hamieverse</h2>
+      <p class="lead">An online card battler, played in the browser. Two players, two decks, one turn at a time.</p>
+      <dl>
+        <div><dt>The match</dt><dd>Turn flow from draw to end turn, built as a state machine.</dd></div>
+        <div><dt>Live PvP</dt><dd>Ability sync, hidden hands and spectators on Photon Fusion.</dd></div>
+        <div><dt>The show</dt><dd>15 hero abilities and power-ups, animated for both players.</dd></div>
+        <div><dt>The rival</dt><dd>The game's first AI opponent, with difficulty levels.</dd></div>
+      </dl>
+      <a class="btn pill" href="https://game.dev.hamieverse.com/">Play it in your browser</a>
+    </div>
+  </section>
 
-</div>
+  <!-- ExoFarm -->
+  <section class="exofarm wrap split">
+    <div class="words">
+      <h2>ExoFarm</h2>
+      <p class="lead">A broken galaxy to farm, rebuild and defend. I worked on the game mechanics, linked crypto wallets, and kept every player's progress in sync with the backend.</p>
+      <p class="tools">Unity, C#, REST APIs, Node.js, React</p>
+    </div>
+    <div class="art">
+      <div class="globe" data-p="-0.07">
+        <picture><source media="(max-width: 760px)" srcset="assets/img/world-s.webp"><img class="wide" src="assets/img/world.webp" alt="A teal world cracked into pieces, with glowing layers inside" width="1100" height="1100" loading="lazy"></picture>
+        <canvas class="cover" data-live="world" data-src="assets/img/world-frames.webp" data-src-small="assets/img/world-frames-s.webp" width="720" height="720" aria-hidden="true"></canvas>
+      </div>
+      <a class="btn video" href="https://www.youtube.com/watch?v=bQtfOD4RW1I" aria-label="Watch the ExoFarm video">
+        <img src="assets/img/exofarm.webp" alt="ExoFarm alien roaring under a ringed planet" width="900" height="506" loading="lazy">
+        <span class="watch">Watch</span>
+      </a>
+    </div>
+  </section>
 
-
-<!-- <div class="parent-container2">
-  	
-	<div class="child-container2 flexContent"> -->
-		<div class="flex-container" id="home">
-			<div class="flex-child1">
-	<img class="profile" src="Images/profile.png"></img></div>
-<div class="child-container3 flexContent flexText">
-  		<br><br><br>
-	<p>Hello! 👋 My name is</p>
-	<h1 class="name">Wajahat Qazi</h1><br>
- 	<span id="element"></span><br><br><br>
- 	<div style="padding-left: 18%;"> 
- 		<a class="icon-bar2" href="mailto:wajahatqazi117@gmail.com"><i class="fa fa-google">
-    </i></a>
-    <a class="icon-bar2" href="https://www.facebook.com/Mr.Anonymous.Online"><i class="fa fa-facebook">
-    </i></a>
-    <a class="icon-bar2" href="https://www.linkedin.com/in/wajahat-qazi-822104201"><i class="fa fa-linkedin">
-    </i></a>
- 	 <a class="icon-bar2" href="https://www.instagram.com/wajji_qazi"><i class="fa fa-instagram">
-    </i></a>
-    <a class="icon-bar2" href="https://github.com/WajahatQazi
-"><i class="fa fa-github"></i></a></div>
- 	</div>
-
-
-										</div><br><br><br><br>
-
-	<div class="parent-container1" id="aboutme">
-		<div class="child-container1 flexContent">
-			<h1 class="about">About Me</h1>
-			<div class="para"><p>I'm a Game Developer based in Pakistan who is passionate about delivering enhanced Virtual Reality Experiences. I love the challenge of finding creative solutions to problems, and I enjoy collaborating with teams to achieve great results.</p>
-
-			<p>I am dedicated to keeping up-to-date with the latest technologies and trends to provide the best solutions for my clients.</p>
-			<p>I aim to make tech availaible to everyone. Ranging from Games to Simulation Systems I can cover it all!</p></div>
-		</div><br><br>
-		<div class="child-container1 flexContent">
-			<h1 class="about">Skills</h1>
-			<div class="para para2">
-				<div class="flex-container">
-					<div class="flex-child flexContent">
-						<img src="Images/unity.png"><p>Unity</p>
-					</div>
-					<div class="flex-child flexContent">
-						<img src="Images/csharp.png"><p>C#</p>
-					</div>
-					<div class="flex-child flexContent">
-						<img src="Images/oculus.png"><p>XR</p>
-					</div>
-				</div><br><br>
-				<div class="flex-container">
-					<div class="flex-child flexContent">
-						<img src="Images/git.png"><p>Git/Github</p>
-					</div>
-					<div class="flex-child flexContent">
-						<img src="Images/mongo.png"><p>Mongodb</p>
-					</div>
-					<div class="flex-child flexContent">
-						<img src="Images/mysql.png"><p>Mysql</p>
-					</div>
-				</div><br><br>
-				<div class="flex-container">
-					<div class="flex-child flexContent">
-						<img src="Images/firebase.png"><p>Firebase</p>
-					</div>
-					<div class="flex-child flexContent">
-						<img src="Images/mixamo.png"><p>Mixamo</p>
-					</div>
-					<div class="flex-child flexContent">
-						<img src="Images/react.png"><p>React</p>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
-<div class="flex-container" id="projects" style="padding-top: 10%;">
-	<div class="flex-child flexContent">
-		<h1 class="about">Projects</h1>
-	</div>
+  <!-- AstroPet -->
+  <section class="astropet wrap split">
+    <div class="art">
+      <div class="moon" data-p="-0.05"><picture><source media="(max-width: 760px)" srcset="assets/img/moon-s.webp"><img class="wide" src="assets/img/moon.webp" alt="A cratered pink moon" width="900" height="900" loading="lazy"></picture></div>
+      <a class="btn video bob" href="https://www.youtube.com/watch?v=Gbl0e5pZf4Q" aria-label="Watch the AstroPet video">
+        <img src="assets/img/astropet.webp" alt="AstroPet on a phone: a yellow astronaut pet asking for pizza" width="560" height="996" loading="lazy">
+        <span class="watch">Watch</span>
+      </a>
+    </div>
+    <div class="words">
+      <h2>AstroPet</h2>
+      <p class="lead">A hungry little astronaut that lives inside Telegram. I built its endless runner, the store, leaderboards and player progression, plus sign-in through crypto wallets.</p>
+      <p class="tools">Unity WebGL, Telegram Web Apps, Node.js, React</p>
+    </div>
+  </section>
 </div>
 
-
-<div class="parent-container">
-  <div class="child-container">
-  <a href="https://www.linkedin.com/posts/wajahat-qazi-822104201_metastore-solodeveloper-unity-activity-7153085224061460480-hKiU?utm_source=share&utm_medium=member_desktop">	<img src="Images/metalpha.png"></a>
+<!-- ==================== SKY ==================== -->
+<!-- VR pole climbing -->
+<section class="vr">
+  <div class="pole" data-p="-0.04">
+    <picture><source media="(max-width: 760px)" srcset="assets/img/pole-s.webp"><img class="wide" src="assets/img/pole.webp" alt="" width="2000" height="1538" loading="lazy"></picture>
+    <canvas class="cover" data-live="pole" width="1300" height="1000" aria-hidden="true"></canvas>
   </div>
-  <div class="child-container">
-  <a href="https://github.com/WajahatQazi/Restaurant-Management-System-using-Mern-Stack">	<img src="Images/rmsfinal.png"></a>
+  <div class="wrap words">
+    <h2>VR pole <br>climbing</h2>
+    <p class="lead">Training for line workers, before they leave the ground. Trainees check their gear, test the pole, belt on and climb, together in multiplayer VR.</p>
+    <p class="lead">A second simulator covers the service line drop, from placing the ladder to crimping and taping the wires.</p>
+    <p class="tools">Unity, XR Interaction Toolkit, Meta Quest, Photon</p>
+    <a class="btn video" href="https://www.youtube.com/watch?v=Jnan9KQjRx4" aria-label="Watch the VR pole climbing video">
+      <span class="shot"><img src="assets/img/vr.jpg" alt="Gloved hands holding a climbing belt around the pole in VR" width="480" height="360" loading="lazy"></span>
+      <span class="watch">Watch</span>
+    </a>
+  </div>
+  <div class="clouds" data-p="0.05"><picture><source media="(max-width: 760px)" srcset="assets/img/clouds-s.webp"><img class="wide drift" src="assets/img/clouds.webp" alt="" width="1900" height="882" loading="lazy"></picture></div>
+</section>
 
+<!-- Interjad -->
+<section class="interjad on-light">
+  <div class="wrap split">
+    <div class="art" data-p="-0.03">
+      <div class="hospital">
+        <picture><source media="(max-width: 760px)" srcset="assets/img/hospital-s.webp"><img class="wide" src="assets/img/hospital.webp" alt="A cutaway hospital with lit rooms, staff and patients, and a helipad" width="1500" height="1063" loading="lazy"></picture>
+        <canvas class="cover" data-live="ward" width="1200" height="850" aria-hidden="true"></canvas>
+      </div>
+    </div>
+    <div class="words">
+      <h2>Interjad</h2>
+      <p class="lead">A 3D hospital you move through department by department. Questions load from the backend for each one, and every session ends in a performance score.</p>
+      <p class="tools">Unity, C#, REST APIs, spline navigation</p>
+      <a class="btn video" href="https://www.youtube.com/watch?v=KPKJxT4p9QA" aria-label="Watch the Interjad video">
+        <span class="shot"><img src="assets/img/interjad.jpg" alt="Interjad training room with medical staff" width="480" height="360" loading="lazy"></span>
+        <span class="watch">Watch</span>
+      </a>
+    </div>
   </div>
-</div><br>
-<div class="parent-container">
-  <div class="child-container">
-  <a href="https://github.com/WajahatQazi/Tecno-Clone">	<img src="Images/tecnoClone.png"></a>
+</section>
+
+<!-- ==================== GROUND ==================== -->
+<!-- Sei Lands -->
+<section class="seilands on-light">
+  <div class="wrap split">
+    <div class="words">
+      <h2>Sei Lands</h2>
+      <p class="lead">An open pixel world to farm, explore and build on, with quests, a storyline and friends to meet. Progress lives on the Sei blockchain, tied to the player's wallet.</p>
+      <p class="tools">Built with the team at Algoryte</p>
+    </div>
+    <a class="btn video" href="https://www.youtube.com/watch?v=x7LnI5cHR8c" aria-label="Watch the Sei Lands video">
+      <span class="shot"><img src="assets/img/sei-lands.jpg" alt="Sei Lands gameplay: a pixel-art town with stone paths and trees" width="480" height="360" loading="lazy"></span>
+      <span class="watch">Watch</span>
+    </a>
   </div>
-  <div class="child-container">
-  <a href="https://github.com/WajahatQazi/Payroll-Management-System"><img src="Images/pms.png"></a>
+  <div class="field">
+    <img class="farm" src="assets/img/farm.png" alt="A pixel-art farm with a red barn, windmill and wheat, and treasure buried in the soil below" width="640" height="300" loading="lazy">
+    <canvas class="farm" data-live="farm" width="640" height="300" aria-hidden="true"></canvas>
   </div>
-</div><br>
-<div class="parent-container">
-	<div class="child-container">
-		<a href="https://www.linkedin.com/posts/wajahat-qazi-822104201_soloproject-unity-development-activity-7159550058286268416-Dn0K?utm_source=share&utm_medium=member_desktop">
-			<img src="Images/SilentSentinel.png"></a>
-	</div>
-	
+</section>
+
+<!-- ==================== UNDERGROUND ==================== -->
+<!-- Skills -->
+<section class="skills" id="skills">
+  <div class="wrap"><h2>What it's all built on</h2></div>
+  <img class="strip" src="assets/img/layer-1.webp" alt="" width="1820" height="210" loading="lazy">
+  <div class="layer" style="--fill: #0B4B50"><div class="wrap"><h3>Unity</h3><p>Unity 6, C#, URP, UI Toolkit, uGUI, Addressables, DOTween</p></div></div>
+  <img class="strip" src="assets/img/layer-2.webp" alt="" width="1820" height="210" loading="lazy">
+  <div class="layer" style="--fill: #FFE3BC; --on: #2A0F1B; --weight: 500"><div class="wrap"><h3>Multiplayer</h3><p>Photon Fusion, WebSockets, REST APIs</p></div></div>
+  <img class="strip" src="assets/img/layer-3.webp" alt="" width="1820" height="210" loading="lazy">
+  <div class="layer" style="--fill: #E4502E; --on: #1C0510; --weight: 600"><div class="wrap"><h3>Virtual reality</h3><p>XR Interaction Toolkit, hand tracking, Meta Quest</p></div></div>
+  <img class="strip" src="assets/img/layer-4.webp" alt="" width="1820" height="210" loading="lazy">
+  <div class="layer" style="--fill: #F7B257; --on: #2A0F1B; --weight: 500"><div class="wrap"><h3>Web and Web3</h3><p>WebGL, Telegram Web Apps, MetaMask, Phantom, TON</p></div></div>
+  <img class="strip" src="assets/img/layer-5.webp" alt="" width="1820" height="210" loading="lazy">
+  <div class="layer" style="--fill: #5A1128"><div class="wrap"><h3>Architecture</h3><p>Onion architecture, MVC, SOAP (ScriptableObject architecture), state machines, dependency injection with VContainer</p></div></div>
+  <img class="strip" src="assets/img/layer-6.webp" alt="" width="1820" height="210" loading="lazy">
+</section>
+
+<!-- Work and education -->
+<section class="history">
+  <h2 class="hidden-text">Work and education</h2>
+  <div class="wrap">
+    <div><h3>Unity Developer at Algoryte</h3><p>2024 to now</p></div>
+    <div><h3>BS Software Engineering</h3><p>National University of Modern Languages, 2020&nbsp;to&nbsp;2024</p></div>
+    <div><h3>Analyst at United Analyticals</h3><p>Calibration and validation, 2019 to 2021</p></div>
+  </div>
+</section>
+
+<!-- ==================== CORE ==================== -->
+<!-- Contact -->
+<section class="contact" id="contact">
+  <picture><source media="(max-width: 760px)" srcset="assets/img/lava-s.webp"><img class="core" src="assets/img/lava.webp" alt="" width="2000" height="1071" loading="lazy"></picture>
+  <canvas class="core" data-live="core" data-src="assets/img/lava-surface.webp" width="2800" height="1500" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="words">
+      <h2>Let's build <br>the next one</h2>
+      <a class="mail" href="mailto:wajahatqazi117@gmail.com">wajahatqazi117@gmail.com</a>
+      <div class="links">
+        <a href="https://www.linkedin.com/in/wajahat-qazi-822104201">LinkedIn</a>
+        <a href="https://github.com/WajahatQazi">GitHub</a>
+        <a href="assets/Wajahat-Qazi-Unity-Developer-Resume.pdf">Resume (PDF)</a>
+      </div>
+    </div>
+  </div>
+  <canvas class="cover" data-live="embers" width="10" height="10" aria-hidden="true"></canvas>
+</section>
+
+</main>
 </div>
-<br>
-
-
-
-
-
-
-<footer>
-<div class="parent-footer">
-  <div class="child-footer">
-		<h1>Made with ❤️  by   <span>Wajahat Qazi</span></h1>
-		</div>
-
-	<a class="icon-bar3" style="padding-left:40%" href="https://www.facebook.com/Mr.Anonymous.Online"><i class="fa fa-facebook">
-    </i></a>
-    <a class="icon-bar3" href="https://www.linkedin.com/in/wajahat-qazi-822104201"><i class="fa fa-linkedin">
-    </i></a>
- 	 <a class="icon-bar3" href="https://www.instagram.com/wajji_qazi"><i class="fa fa-instagram">
-    </i></a>
-</div>
-</footer>
-
-
-
-<script type="text/javascript">
-	function myFunction() {
-  var x = document.getElementById("myTopnav");
-  if (x.className === "topnav2") {
-    x.className += " responsive";
-  } else {
-    x.className = "topnav2";
-  }
-}
-</script>
-
-<script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
-<script type="text/javascript">
-	
-    var typed = new Typed('#element', {
-      strings: ["I'm a Game Developer ",
-       "I Provide Immersive Virtual Reality Experience" ,
-        "Let's make Tech Easy!"],
-      typeSpeed:70,
-      backSpeed:25,
-      loop:true
-    });
-  </script>
 </body>
 </html>
