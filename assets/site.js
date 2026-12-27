@@ -68,12 +68,10 @@ class Fall {
   }
 
   pictures() {
-    // The first two pictures fade in whole, instead of filling in from the top on a slow connection.
-    [...this.el.querySelectorAll('img')].slice(0, 2).forEach((n) => {
-      if (n.complete) return;
-      n.style.opacity = '0';
-      const show = () => { n.style.opacity = ''; n.animate([{ opacity: 0 }, { opacity: 1 }], 700); };
-      n.decode().then(show, show);
+    // Take each blurred preview away once its real picture has arrived.
+    this.el.querySelectorAll('img').forEach((n) => {
+      const done = () => n.classList.add('arrived');
+      if (this.shown(n)) done(); else n.addEventListener('load', done, { once: true });
     });
     // Once the opening is in, fetch the rest one by one from top to bottom, so scrolling never outruns them.
     this.loaded(() => {
